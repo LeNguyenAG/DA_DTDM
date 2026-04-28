@@ -1,23 +1,24 @@
 const mysql = require("mysql2");
 
-console.log("DB FILE ĐANG CHẠY NÈ");
-
-const db = mysql.createConnection({
-  host: "34.136.96.112",
-  user: "adminqltro",
-  password: "Quanlytro@2026",
+const db = mysql.createPool({
+  host: "127.0.0.1",
+  user: "root",
+  password: "Root123456a",
   database: "quanlytro",
   port: 3306,
-  ssl: {
-    rejectUnauthorized: false,
-  },
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
 });
 
-db.connect((err) => {
+db.getConnection((err, connection) => {
   if (err) {
-    console.log("Kết nối Cloud SQL thất bại:", err);
+    console.log("Kết nối MySQL thất bại:");
+    console.log("Mã lỗi:", err.code);
+    console.log("Thông báo:", err.message);
   } else {
-    console.log("Kết nối Cloud SQL thành công");
+    console.log("Kết nối MySQL thành công");
+    connection.release();
   }
 });
 
